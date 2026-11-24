@@ -1,0 +1,3 @@
+interface:
+  display_name: "Change Review Page"
+  short_description: "Review unified diffs with inline rationale"
