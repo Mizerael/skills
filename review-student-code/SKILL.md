@@ -1,6 +1,6 @@
 ---
 name: review-student-code
-description: Assess evidence of AI assistance in a student's programming submission when an instructor asks about authorship or independent work. Accepts repositories, patches, notebooks, archives, or pasted code.
+description: Assess evidence of AI assistance in a student's programming submission when an instructor asks about authorship or independent work. Accepts repositories, patches, notebooks, archives, or pasted code. For a review of correctness and code quality, use review-student-code-quality when available.
 ---
 
 # Review a programming submission for AI assistance
@@ -29,3 +29,5 @@ For a possible indication, give a precise location, explain what was observed, a
 For word or token distributions, distinguish code, natural-language prose, and externally constrained vocabulary. Use a detector to support an individual finding only with held-out evaluation on comparable human and AI-assisted submissions of known origin. Report the human false-positive count and sample size, detection rate for assisted cases, and scope of the comparison. Request permission before sending student material to an external detector.
 
 Lead with what can be established and its scope. Distinguish a student's disclosure, corroborating evidence, and unresolved hypotheses. Where the available material cannot distinguish origins, say so. When an oral follow-up would resolve a specific uncertainty, suggest a neutral question about the process or a small change grounded in the actual code. A live demonstration provides evidence of present understanding. Reserve grading decisions for the instructor.
+
+Ordinary defects, duplication, or unused code are not evidence of AI assistance by themselves. Assess code quality separately when requested; apply both reviews if the user asks for both. State the parts inspected and material limits of the investigation.
