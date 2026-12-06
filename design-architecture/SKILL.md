@@ -22,6 +22,21 @@ owns each consequential state change, the contract its callers rely on, and
 what those callers can observe if the operation fails partway. For a boundary
 that may change, identify which callers would have to change with it.
 
+Trace the intended user outcome end to end, including the capabilities needed
+to finish it. Check that each intermediate result preserves the information and
+guarantees required by the next step; an isolated component or passing test is
+not evidence that the overall scenario works. When planning incremental work,
+identify its dependencies and how each slice connects to the final design;
+label incomplete behavior and temporary constraints explicitly.
+
+For consequential state changes, consider the relevant lifecycle as a whole:
+initial setup, normal use, cancellation, failure partway through, retry,
+restart, recovery and cleanup. Establish what persists, who owns it, and how
+partial or uncertain outcomes are detected and handled. Use concrete failure
+scenarios and checks appropriate to the risk; do not assume that an existing
+helper or an error return establishes these guarantees. Consider compatibility
+with existing data and callers before choosing a new representation or contract.
+
 Compare viable options on the same scenario. Explain the consequence that
 favors the proposed choice and the cost the team would accept. A
 straightforward choice may only need a sentence. Ask about a tradeoff when it
@@ -54,6 +69,12 @@ Give the outcome its actual status. A proposal needs its rationale, an agreed
 decision needs its scope, and a claim about observed behavior needs its
 evidence. If a material question remains open, describe the smallest check that
 would resolve it and how the result would affect the choice.
+
+Before implementation, distinguish settled contracts from assumptions and
+identify the scenarios that would demonstrate the intended outcome, including
+the relevant failure and recovery paths. Resolve material uncertainties that
+would change the design first; use proportionate detail and leave room to revise
+the design when new evidence emerges.
 
 Keep discussion in the conversation until the user asks to record or implement
 the result. When recording it, follow the project's architecture conventions,
